@@ -63,3 +63,54 @@ We found expected bit-operation is xnor-operation.
   middle_group:	1100 1111  
   first_group:	1111 1111
 ```
+
+## every one second
+4. count all timer of a group down
+
+5. if one of counter is 0 sec, send a group that has the counter to a server to notify begin of a game.
+
+6. add sent bits of the group to waiting_bits by an And operation.
+```
+// before
+  first_group:  0111 1111
+  waiting_bits:  1111 1111
+// after
+  first_group(0sec):  0111 1111
+  waiting_bits:  0111 1111  
+```
+
+7. shift basic bits and counter.  
+```
+basic bits: |   detected_bits |  last_group  |  middle_group  |   first_group |  
+== shifted by length of detected_bits =>  
+basic bits: |   detected_bits |   detected_bits |  last_group  |  middle_group  |  
+```
+```
+counter: |   last_counter |   middle_counter |  first_counter  |  
+== shifted by length of counter =>  
+counter: |   last_counter |   last_counter |   middle_counter |  
+```
+
+8. Apply OR operation between not of detected_bits and waiting_bits to notify end of game to a server.
+```
+// before
+  detected_bits:  1111 1111
+  ~detected_bits:  0000 0000
+  waiting_bits:  0111 1111
+// after
+  ~detected_bits | waiting_bits: 0111 1111 // 0 means a token should be notified.
+```
+
+9. Apply OR operation between ~detected_bits | waiting_bit and waiting_bits and assign a result of this operation to waiting_bits
+```
+// before
+  detected_bits:  1111 1111
+  ~detected_bits:  0000 0000
+  waiting_bits:  0111 1111
+  ~detected_bits | waiting_bits: 0111 1111 // 0 means a token should be notified.
+// after
+  waiting_bits:  0111 1111
+  ~(~detected_bits | waiting_bits): 1000 0000 // 0 means a token should be notified.
+  waiting_bits | ~(~detected_bits | waiting_bits): 1111 1111 // 0 means a token should be notified.
+
+```
