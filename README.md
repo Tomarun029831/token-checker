@@ -13,15 +13,15 @@ first_group(0 ~ 4sec):	1111 1111	// token-7,6,5,4,3,2,1,0 is not joined.
 1. Apply an OR operation between each of basic bits(excluding detected_bits) and detected_bits and assign a result to each group to remove detected tokens from all group.  
 ```
 // before
-detected_bits:	1100 1111
-last_group:	0111 1111  
-middle_group:	1100 1111  
-first_group:	1111 1111
+  detected_bits:1100 1111
+  last_group:	0111 1111  
+  middle_group:	1100 1111  
+  first_group:	1111 1111
 // after
-detected_bits:	1100 1111
-last_group:	1111 1111  
-middle_group:	1100 1111  
-first_group:	1111 1111
+  detected_bits:1100 1111
+  last_group:	1111 1111  
+  middle_group:	1100 1111  
+  first_group:	1111 1111
 ```
 
 2. Apply an XNOR operation between detected_bits and each of the basic bits (excluding detected_bits), assigning the result back to detected_bits after each operation. This removes duplicate tokens from detected_bits so that only newly detected tokens are added to last_group.
@@ -38,28 +38,28 @@ so now We write logical table of expexted result down here.
 We found expected bit-operation is xnor-operation.  
 ```
 // before
-detected_bits:	0100 1110
-last_group:	1111 1111  
-middle_group:	1100 1111  
-first_group:	1111 1111
+  detected_bits:0100 1110
+  last_group:	1111 1111  
+  middle_group:	1100 1111  
+  first_group:	1111 1111
 // after
-detected_bits:	0111 1110
-last_group:	1111 1111  
-middle_group:	1100 1111  
-first_group:	1111 1111
+  detected_bits:0111 1110
+  last_group:	1111 1111  
+  middle_group:	1100 1111  
+  first_group:	1111 1111
 ```
 
 
 3. Apply an And operation between detected_bits and last_group, assign the result to last_group to add new detected tokens to last_group.
 ```
 // before
-detected_bits:	0111 1110
-last_group:	1111 1111  
-middle_group:	1100 1111  
-first_group:	1111 1111
+  detected_bits:0111 1110
+  last_group:	1111 1111  
+  middle_group:	1100 1111  
+  first_group:	1111 1111
 // after
-detected_bits:	0111 1110
-last_group:	0111 1110  
-middle_group:	1100 1111  
-first_group:	1111 1111
+  detected_bits:0111 1110
+  last_group:	0111 1110  
+  middle_group:	1100 1111  
+  first_group:	1111 1111
 ```
