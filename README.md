@@ -24,7 +24,7 @@ first_group(0 ~ 4sec):	1111 1111	// token-7,6,5,4,3,2,1,0 is not joined.
   first_group:	1111 1111
 ```
 
-2. Apply an XNOR operation between detected_bits and each of the basic bits (excluding detected_bits), assigning the result back to detected_bits after each operation. This removes duplicate tokens from detected_bits so that only newly detected tokens are added to last_group.
+2. Apply an XNOR operation between detected_bits and each of the basic bits (excluding detected_bits) and waiting_bits, assigning the result back to detected_bits after each operation. This removes duplicate tokens from detected_bits so that only newly detected tokens are added to last_group.
 ### CORE IDEA
 We just apply some bit-operation between detected_bits and each of the basic bits (excluding detected_bits) to remove duplicate tokes from detected_bits.  
 so now We write logical table of expexted result down here.
@@ -42,11 +42,13 @@ We found expected bit-operation is xnor-operation.
   last_group:	1111 1111  
   middle_group:	1100 1111  
   first_group:	1111 1111
+  waiting_bits:  1111 1110
 // after
-  detected_bits:0111 1110
+  detected_bits:0111 1111
   last_group:	1111 1111  
   middle_group:	1100 1111  
   first_group:	1111 1111
+  waiting_bits:  1111 1110
 ```
 
 
